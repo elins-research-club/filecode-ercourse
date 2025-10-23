@@ -1,8 +1,3 @@
-Tentu, ini adalah draf `README.md` yang sangat baik untuk ditempatkan di folder _root_ (keseluruhan) repositori GitHub Anda.
-
----
-
-```markdown
 # 🚀 Starter Code: Pelatihan IoT & Web API (PKM MAN 2 Yogyakarta)
 
 Selamat datang di repositori _starter code_ untuk **Pelatihan Pengembangan Perangkat Lunak dengan Integrasi Internet of Things**!
