@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <title>Monitoring Ruangan</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body {
+        font-family: sans-serif;
+        text-align: center;
+        padding: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Monitoring Ruangan</h1>
+    <h2>Suhu: <span id="suhu">--</span> &deg;C</h2>
+    <h2>Kelembaban: <span id="kelembaban">--</span> %</h2>
+
+    <script>
+      // --- GANTI INI DENGAN IP DARI SERIAL MONITOR ---
+      const esp32_ip = "http://192.168.1.10";
+      // ---------------------------------------------
+
+      async function ambilData() {
+        try {
+          const response = await fetch(`${esp32_ip}/data`);
+          const data = await response.json();
+          document.getElementById("suhu").innerText = data.suhu.toFixed(1);
+          document.getElementById("kelembaban").innerText =
+            data.kelembaban.toFixed(1);
+        } catch (error) {
+          console.error("Error:", error);
+          document.getElementById("suhu").innerText = "Error";
+          document.getElementById("kelembaban").innerText = "Error";
+        }
+      }
+
+      // Ambil data setiap 3 detik
+      setInterval(ambilData, 3000);
+      // Ambil data saat pertama kali load
+      ambilData();
+    </script>
+  </body>
+</html>

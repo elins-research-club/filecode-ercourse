@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <title>Detektor Gerakan</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body {
+        font-family: sans-serif;
+        text-align: center;
+        padding: 20px;
+        transition: background-color 0.5s;
+      }
+      .aman {
+        background-color: #d4edda;
+      }
+      .bahaya {
+        background-color: #f8d7da;
+      }
+      h1 {
+        font-size: 3em;
+      }
+    </style>
+  </head>
+  <body class="aman">
+    <h1>Status Ruangan:</h1>
+    <h1 id="status">...</h1>
+
+    <script>
+      // --- GANTI INI DENGAN IP DARI SERIAL MONITOR ---
+      const esp32_ip = "http://192.168.1.10";
+      // ---------------------------------------------
+
+      async function cekStatus() {
+        try {
+          const response = await fetch(`${esp32_ip}/status`);
+          const data = await response.json();
+          const statusTeks = data.status;
+          document.getElementById("status").innerText = statusTeks;
+
+          if (statusTeks === "Aman") {
+            document.body.className = "aman";
+          } else {
+            document.body.className = "bahaya";
+          }
+        } catch (error) {
+          document.getElementById("status").innerText = "Error";
+        }
+      }
+      setInterval(cekStatus, 1000); // Cek setiap 1 detik
+      cekStatus();
+    </script>
+  </body>
+</html>

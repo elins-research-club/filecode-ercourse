@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <title>Kontrol Lampu</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body {
+        font-family: sans-serif;
+        text-align: center;
+        padding: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Kontrol Lampu</h1>
+    <h2 id="status">Status: Mengecek...</h2>
+    <button onclick="kirimPerintah('on')">NYALAKAN</button>
+    <button onclick="kirimPerintah('off')">MATIKAN</button>
+
+    <script>
+      // --- GANTI INI DENGAN IP DARI SERIAL MONITOR ---
+      const esp32_ip = "http://192.168.1.10";
+      // ---------------------------------------------
+
+      async function kirimPerintah(perintah) {
+        try {
+          const response = await fetch(`${esp32_ip}/${perintah}`);
+          const statusTeks = await response.text();
+          console.log(statusTeks);
+          cekStatus(); // Perbarui status setelah kirim perintah
+        } catch (error) {
+          console.error("Error:", error);
+          document.getElementById("status").innerText =
+            "Error: Gagal terhubung ke ESP32.";
+        }
+      }
+
+      async function cekStatus() {
+        try {
+          const response = await fetch(`${esp32_ip}/status`);
+          const data = await response.json();
+          document.getElementById(
+            "status"
+          ).innerText = `Status: ${data.status}`;
+        } catch (error) {
+          console.error("Error:", error);
+          document.getElementById("status").innerText =
+            "Error: Gagal cek status.";
+        }
+      }
+
+      // Cek status setiap 2 detik
+      setInterval(cekStatus, 2000);
+      // Cek status saat pertama kali load
+      cekStatus();
+    </script>
+  </body>
+</html>

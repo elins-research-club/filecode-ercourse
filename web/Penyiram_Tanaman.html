@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <title>Penyiram Tanaman</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body {
+        font-family: sans-serif;
+        text-align: center;
+        padding: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Penyiram Tanaman</h1>
+    <h2>Status Tanah: <span id="status">--</span></h2>
+    <p>(Nilai Sensor: <span id="nilai">--</span>)</p>
+    <button onclick="siramTanaman()">SIRAM SEKARANG (2 Detik)</button>
+
+    <script>
+      // --- GANTI INI DENGAN IP DARI SERIAL MONITOR ---
+      const esp32_ip = "http://192.168.1.10";
+      // ---------------------------------------------
+
+      async function siramTanaman() {
+        try {
+          alert("Mengirim perintah siram...");
+          await fetch(`${esp32_ip}/siram`);
+          alert("Selesai menyiram!");
+        } catch (error) {
+          alert("Gagal mengirim perintah.");
+        }
+      }
+
+      async function ambilData() {
+        try {
+          const response = await fetch(`${esp32_ip}/data`);
+          const data = await response.json();
+          document.getElementById("status").innerText = data.status_tanah;
+          document.getElementById("nilai").innerText = data.nilai_sensor;
+        } catch (error) {
+          document.getElementById("status").innerText = "Error";
+        }
+      }
+      setInterval(ambilData, 3000);
+      ambilData();
+    </script>
+  </body>
+</html>

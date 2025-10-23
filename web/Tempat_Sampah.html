@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <title>Tempat Sampah Pintar</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body {
+        font-family: sans-serif;
+        text-align: center;
+        padding: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Tempat Sampah Pintar</h1>
+    <h2>Status: <span id="status">--</span></h2>
+    <p>(Jarak ke sampah: <span id="jarak">--</span> cm)</p>
+    <button onclick="bukaTutup()">BUKA TUTUP (Manual)</button>
+
+    <script>
+      // --- GANTI INI DENGAN IP DARI SERIAL MONITOR ---
+      const esp32_ip = "http://192.168.1.10";
+      // ---------------------------------------------
+
+      async function bukaTutup() {
+        try {
+          alert("Membuka tutup...");
+          await fetch(`${esp32_ip}/buka`);
+          alert("Tutup ditutup kembali.");
+        } catch (error) {
+          alert("Gagal mengirim perintah.");
+        }
+      }
+
+      async function ambilData() {
+        try {
+          const response = await fetch(`${esp32_ip}/data`);
+          const data = await response.json();
+          document.getElementById("status").innerText = data.status;
+          document.getElementById("jarak").innerText = data.jarak_cm;
+        } catch (error) {
+          document.getElementById("status").innerText = "Error";
+        }
+      }
+      setInterval(ambilData, 2000);
+      ambilData();
+    </script>
+  </body>
+</html>
