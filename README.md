@@ -20,9 +20,9 @@ Alur datanya adalah sebagai berikut:
 ```
 
 /
-├── 1_web_frontend/ (Berisi 5 file .html untuk dashboard web)
-├── 2_esp32_device/ (Berisi 5 file .ino C++ untuk ESP32)
-├── 3_api_backend/ (Berisi 1 file 'main.py' sebagai server API)
+├── 1_web/ (Berisi 5 file .html untuk dashboard web)
+├── 2_esp32-device/ (Berisi 5 file .ino C++ untuk ESP32)
+├── 3_fastapi/ (Berisi 1 file 'main.py' sebagai server API)
 └── README.md (File yang sedang Anda baca ini)
 
 ````
